@@ -1,14 +1,475 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BXP PLAYS</title>
-</head>
-<body>
-    <h1 > 
-        BXP PLAYS
-    </h1>
+    <title>BXP PLAYS — Official Links &amp; Resources</title>
+
+    <!-- Open Graph / Link Preview Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://your-website-url.com/">
+    <meta property="og:title" content="BXP PLAYS — Official Links &amp; Resources">
+    <meta property="og:description" content="Official YouTube link hub, projects, and resources from BXP PLAYS.">
+    <meta property="og:image" content="https://your-website-url.com/preview-image.png">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
+    <!-- Tailwind Configuration for Dark Mode & Custom CSS Variables -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: {
+                            DEFAULT: 'var(--accent-color)',
+                            hover: 'var(--accent-hover)',
+                            light: 'var(--accent-light)',
+                            ring: 'var(--accent-ring)',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(15px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Variables & Brand Palettes -->
+    <style>
+        :root {
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --accent-light: rgba(37, 99, 235, 0.12);
+            --accent-ring: rgba(37, 99, 235, 0.4);
+        }
+
+        /* Brand Palettes */
+        .brand-youtube {
+            background-color: #D90000;
+            color: #FFFFFF;
+            box-shadow: 0 10px 15px -3px rgba(217, 0, 0, 0.25);
+        }
+        .brand-youtube:hover {
+            background-color: #A80000;
+            color: #FFFFFF;
+        }
+
+        .brand-instagram {
+            background-image: linear-gradient(45deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%);
+            color: #FFFFFF;
+            box-shadow: 0 10px 15px -3px rgba(221, 42, 123, 0.28);
+        }
+        .brand-instagram:hover {
+            background-image: linear-gradient(45deg, #E0721B 0%, #C41E6A 50%, #6D2899 100%);
+            color: #FFFFFF;
+        }
+
+        .brand-github {
+            background-color: #181717;
+            color: #FFFFFF;
+            border: 1px solid #30363d;
+            box-shadow: 0 10px 15px -3px rgba(24, 23, 23, 0.25);
+        }
+        .brand-github:hover {
+            background-color: #2B2A2A;
+            color: #FFFFFF;
+        }
+
+        /* Smooth transitions */
+        body, button, a, div, nav, section {
+            transition-property: background-color, border-color, color, fill, stroke, box-shadow, transform;
+            transition-duration: 200ms;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(156, 163, 175, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-accent selection:text-white min-h-screen flex flex-col">
+
+    <!-- =====================================================================
+         1. RESPONSIVE NAVIGATION BAR
+         ===================================================================== -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Brand Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <div class="w-9 h-9 rounded-xl bg-accent flex items-center justify-center text-white font-bold shadow-md shadow-accent/30">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">BXP <span class="text-cyan-500 dark:text-cyan-400">PLAYS</span></span>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#hero" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent dark:hover:text-accent hover:bg-slate-100 dark:hover:bg-slate-800/60">Home</a>
+                    <a href="#links" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-accent dark:hover:text-accent hover:bg-slate-100 dark:hover:bg-slate-800/60">Links</a>
+                </nav>
+
+                <!-- Right Controls: Theme Toggle & YouTube CTA -->
+                <div class="flex items-center gap-2">
+                    <!-- Dark/Light Mode Toggle Button -->
+                    <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-accent">
+                        <!-- Sun Icon (shown in dark mode) -->
+                        <svg id="theme-icon-sun" class="w-5 h-5 hidden text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <!-- Moon Icon (shown in light mode) -->
+                        <svg id="theme-icon-moon" class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                    </button>
+
+                    <!-- YouTube Channel Button (Desktop) -->
+                    <a href="https://youtube.com/@bxpplays?si=iE5PQTOLbE72PtAJ" target="_blank" rel="noopener noreferrer" class="brand-youtube hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold active:scale-95">
+                        <span>Subscribe</span>
+                    </a>
+
+                    <!-- Mobile Menu Hamburger Button -->
+                    <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+                        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-2 pb-4 space-y-1">
+            <a href="#hero" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Home</a>
+            <a href="#links" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Links</a>
+            <div class="pt-2">
+                <a href="https://youtube.com/@bxpplays?si=iE5PQTOLbE72PtAJ" target="_blank" rel="noopener noreferrer" class="brand-youtube block w-full py-2.5 px-4 rounded-xl font-semibold text-center shadow-sm">
+                    Visit YouTube Channel
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- =====================================================================
+             2. HERO SECTION
+             ===================================================================== -->
+        <section id="hero" class="relative overflow-hidden py-14 sm:py-20">
+            <!-- Subtle Background Decorative Glow -->
+            <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none">
+                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[300px] rounded-full bg-accent/15 blur-3xl"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center animate-fade-in-up">
+                <!-- Status Pill -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 text-accent text-xs font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                    <span>Official Creator Hub</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-5 leading-tight">
+                    Build With <br><span class="text-cyan-500 dark:text-cyan-400">BXP PLAYS</span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="max-w-xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-8">
+                    Videos, social updates, source code, and downloads—all organized in one place.
+                </p>
+
+                <!-- Primary & Secondary Call-to-Action Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://youtube.com/@bxpplays?si=iE5PQTOLbE72PtAJ" target="_blank" rel="noopener noreferrer" class="brand-youtube w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold text-base hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                        <span>Watch on YouTube</span>
+                    </a>
+
+                    <a href="#links" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-accent dark:hover:border-accent hover:text-accent dark:hover:text-accent font-semibold text-base shadow-sm hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+                        <span>Explore All Links</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. DIRECT LINKS SECTION
+             ===================================================================== -->
+        <section id="links" class="py-12 sm:py-16 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-accent font-semibold text-sm tracking-wide uppercase">Resources &amp; Socials</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">All Links</h2>
+                    </div>
+
+                    <!-- Quick Brand Pill Bar -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <a href="https://youtube.com/@bxpplays?si=iE5PQTOLbE72PtAJ" target="_blank" rel="noopener noreferrer" class="brand-youtube inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-xs sm:text-sm hover:-translate-y-0.5">
+                            <span>YouTube</span>
+                        </a>
+                        <a href="https://www.instagram.com/ievyo/" target="_blank" rel="noopener noreferrer" class="brand-instagram inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-xs sm:text-sm hover:-translate-y-0.5">
+                            <span>Instagram</span>
+                        </a>
+                        <a href="PASTE_YOUR_GITHUB_LINK_HERE" target="_blank" rel="noopener noreferrer" class="brand-github inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-xs sm:text-sm hover:-translate-y-0.5">
+                            <span>GitHub</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3-Column Link Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    
+                    <!-- Card 1: YouTube -->
+                    <div class="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-red-500/60 shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-red-500/10 text-red-600 dark:text-red-400">
+                                    YouTube
+                                </span>
+                                <button type="button" onclick="copyLink('https://youtube.com/@bxpplays?si=iE5PQTOLbE72PtAJ', 'YouTube')" aria-label="Copy YouTube link" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" title="Copy link">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-red-600 dark:group-hover:text-red-400">BXP PLAYS (@bxpplays)</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                                Watch gameplay, uploads, shorts, and channel highlights on YouTube.
+                            </p>
+                        </div>
+                        <a href="https://youtube.com/@bxpplays?si=iE5PQTOLbE72PtAJ" target="_blank" rel="noopener noreferrer" class="brand-youtube mt-6 w-full py-2.5 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+                            <span>Open YouTube</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Card 2: Instagram -->
+                    <div class="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-pink-500/60 shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-pink-500/10 text-pink-600 dark:text-pink-400">
+                                    Instagram
+                                </span>
+                                <button type="button" onclick="copyLink('https://www.instagram.com/ievyo/', 'Instagram')" aria-label="Copy Instagram link" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" title="Copy link">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-pink-600 dark:group-hover:text-pink-400">Instagram (@ievyo)</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                                Follow daily updates, reels, stories, and behind-the-scenes posts.
+                            </p>
+                        </div>
+                        <a href="https://www.instagram.com/ievyo/" target="_blank" rel="noopener noreferrer" class="brand-instagram mt-6 w-full py-2.5 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+                            <span>Visit Instagram</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <!-- Card 3: GitHub -->
+                    <div class="group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-500 shadow-sm hover:shadow-xl hover:-translate-y-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-slate-500/10 text-slate-700 dark:text-slate-300">
+                                    GitHub
+                                </span>
+                                <button type="button" onclick="copyLink('PASTE_YOUR_GITHUB_LINK_HERE', 'GitHub')" aria-label="Copy GitHub link" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" title="Copy link">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Code &amp; Projects</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">
+                                Browse source code, scripts, and downloadable project files.
+                            </p>
+                        </div>
+                        <a href="PASTE_YOUR_GITHUB_LINK_HERE" target="_blank" rel="noopener noreferrer" class="brand-github mt-6 w-full py-2.5 px-4 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+                            <span>View GitHub</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         4. FOOTER
+         ===================================================================== -->
+    <footer class="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 rounded-lg bg-accent flex items-center justify-center text-white font-bold text-xs">B</div>
+                <span class="font-semibold text-slate-900 dark:text-white text-sm">BXP PLAYS</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 text-center">
+                &copy; 2026 BXP PLAYS. All rights reserved.
+            </p>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-xs font-semibold text-accent hover:underline flex items-center gap-1">
+                <span>Back to top</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+            </button>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         5. TOAST NOTIFICATION CONTAINER
+         ===================================================================== -->
+    <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-xs sm:max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- =====================================================================
+         6. JAVASCRIPT APPLICATION LOGIC
+         ===================================================================== -->
+    <script>
+        /**
+         * 1. TOAST NOTIFICATION SYSTEM
+         */
+        function showToast(message, type = 'default') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let iconHtml = '';
+            let badgeClass = 'bg-accent text-white';
+
+            if (type === 'success') {
+                badgeClass = 'bg-emerald-500 text-white';
+                iconHtml = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`;
+            } else {
+                iconHtml = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+            }
+
+            toast.className = `pointer-events-auto flex items-center gap-3 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl transform translate-y-4 opacity-0 transition-all duration-300`;
+            toast.innerHTML = `
+                <div class="w-7 h-7 rounded-xl ${badgeClass} flex items-center justify-center shrink-0">
+                    ${iconHtml}
+                </div>
+                <p class="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 flex-grow">${message}</p>
+                <button onclick="this.parentElement.remove()" aria-label="Dismiss notification" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            `;
+
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        /**
+         * 2. COPY LINK TO CLIPBOARD
+         */
+        function copyLink(url, label) {
+            navigator.clipboard.writeText(url).then(() => {
+                showToast(`${label} link copied to clipboard!`, 'success');
+            }).catch(() => {
+                showToast('Could not copy link', 'default');
+            });
+        }
+
+        /**
+         * 3. DARK / LIGHT MODE TOGGLE & MOBILE NAVIGATION
+         */
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const sunIcon = document.getElementById('theme-icon-sun');
+        const moonIcon = document.getElementById('theme-icon-moon');
+        const htmlEl = document.documentElement;
+
+        function updateThemeIcons(isDark) {
+            if (isDark) {
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            } else {
+                sunIcon.classList.add('hidden');
+                moonIcon.classList.remove('hidden');
+            }
+        }
+
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            htmlEl.classList.add('dark');
+            updateThemeIcons(true);
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const isDark = htmlEl.classList.toggle('dark');
+            updateThemeIcons(isDark);
+            showToast(isDark ? 'Switched to Dark Mode' : 'Switched to Light Mode', 'info');
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuIconOpen.classList.toggle('hidden', !isHidden);
+            menuIconClose.classList.toggle('hidden', isHidden);
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+    </script>
 </body>
 </html>
